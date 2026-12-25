@@ -591,9 +591,94 @@
       text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; }
+
+    /* 도장 전용 입장 비밀번호 잠금 화면 */
+    #dojoLockOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: linear-gradient(180deg, #3c2414 0%, #24160c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .dojo-lock-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--hanji);
+      border: 3px solid var(--gold);
+      border-radius: 18px;
+      padding: 26px 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      color: var(--ink);
+    }
+    .dojo-lock-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid #b89866;
+      background: #fffdf8;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      margin-bottom: 10px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
   </style>
 </head>
 <body>
+  <!-- 도장 전용 입장 비밀번호 잠금 화면 -->
+  <div id="dojoLockOverlay">
+    <div class="dojo-lock-card">
+      <div style="font-size: 42px; margin-bottom: 8px;">🥋</div>
+      <h2 style="margin: 0 0 6px; font-size: 20px; color: #3d2616;">태권도장 키우기 입장</h2>
+      <p style="margin: 0 0 16px; font-size: 12.5px; color: #6c533c; line-height: 1.4;">
+        초대된 친구 전용 도장입니다.<br />입장 비밀번호를 입력해 주세요.
+      </p>
+      <input id="dojoPwInput" class="dojo-lock-input" type="password" placeholder="비밀번호 입력" autocomplete="off" />
+      <button id="dojoPwBtn" class="btn-action" style="font-size: 14px; min-height: 42px;">입장하기</button>
+      <div id="dojoPwMsg" style="min-height: 18px; margin-top: 10px; font-size: 12px; font-weight: 800; color: #b63426;"></div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      // 여기 비밀번호만 원하는 값으로 바꿔서 써!
+      const DOJO_PW = "2412";
+      const STORAGE_KEY = "taekwondo_dojang_unlocked_v1";
+
+      const overlay = document.getElementById("dojoLockOverlay");
+      const input = document.getElementById("dojoPwInput");
+      const btn = document.getElementById("dojoPwBtn");
+      const msg = document.getElementById("dojoPwMsg");
+
+      if (localStorage.getItem(STORAGE_KEY) === "true") {
+        overlay.style.display = "none";
+        return;
+      }
+
+      function checkPw() {
+        if (input.value.trim() === DOJO_PW) {
+          localStorage.setItem(STORAGE_KEY, "true");
+          overlay.style.display = "none";
+        } else {
+          msg.textContent = "비밀번호가 틀렸어! 다시 확인해 봐.";
+          input.value = "";
+          input.focus();
+        }
+      }
+
+      btn.addEventListener("click", checkPw);
+      input.addEventListener("keydown", function(e) {
+        if (e.key === "Enter") checkPw();
+      });
+    })();
+  </script>
+
   <audio id="bgm-audio" loop preload="none"></audio>
 
   <div class="game-shell">
@@ -1297,7 +1382,7 @@
         const now = Date.now();
         container.innerHTML = `<div class="card-grid">` + TOURNAMENTS.map(t => { const rem = Math.max(0, Math.ceil(((state.cooldowns[t.id] || 0) - now) / 1000)), chance = getWinChance(t); return `<div class="item-card highlight"><div class="item-title"><span>${t.name}</span><span>승률 ${chance}%</span></div><div class="item-desc">상금 ${fmt(t.reward)}G + 명성 +${t.fame}</div><button class="btn-action gold" data-tourney="${t.id}" ${rem > 0 ? "disabled" : ""}>${rem > 0 ? `대기 (${rem}초)` : "에이스 출전"}</button></div>`; }).join("") + `</div>`;
         container.querySelectorAll("[data-tourney]").forEach(btn => btn.onclick = () => { const t = TOURNAMENTS.find(x => x.id === btn.dataset.tourney), tNow = Date.now(); state.cooldowns[t.id] = tNow + t.cooldown * 1000; if (Math.random() * 100 < getWinChance(t)) { const bonus = Math.round(t.reward * getFameMultiplier()); state.gold += bonus; state.fame += t.fame; addSeasonPoints(t.fame * 2); state.trophies.unshift({ tourney: t.name }); DojoAudio.playSfx("win"); showToast(`🏆 우승! +${fmt(bonus)}G`); } else { state.gold += Math.round(t.reward * 0.2); DojoAudio.playSfx("lose"); showToast("아쉬운 패배"); } saveState(); renderAll(); });
-      if (state.activeTab === "online") {
+      } else if (state.activeTab === "online") {
         const od = window.OnlineDojang || { rows: [], lastSyncError: "", getNickname: () => "관원" };
         const myNick = od.getNickname();
         const myPower = getProgramPower();
@@ -1361,8 +1446,7 @@
             if (window.OnlineDojang) window.OnlineDojang.syncNow();
           };
         });
-      }
-            } else if (state.activeTab === "notice") {
+      } else if (state.activeTab === "notice") {
         container.innerHTML = `<div class="notice-card"><h3 class="notice-heading">📢 [업데이트] 12월 24일 실명 전환 안내</h3><div class="notice-meta">2026년 12월 24일(목요일)</div><table class="notice-table"><thead><tr><th>변경 전</th><th>변경 후</th></tr></thead><tbody><tr><td>정지후</td><td>정유준</td></tr><tr><td>송태양</td><td>송민호</td></tr></tbody></table><div class="notice-warning">🔒 초대된 친구 전용 · 외부 유포 금지</div></div>`;
       }
     }
@@ -1517,7 +1601,7 @@
     renderAll();
     setTimeout(showRandomSpeechBubble, 900);
   </script>
-<script>
+  <script>
     window.state = state;
     window.getProgramPower = getProgramPower;
     window.getDojangRank = getDojangRank;
@@ -1527,7 +1611,7 @@
     window.saveState = saveState;
     window.renderAll = renderAll;
     window.addSeasonPoints = addSeasonPoints;
-    </script>
+  </script>
 
   <!-- Firebase Online Leaderboard & Anti-AutoClick Guard -->
   <script type="module">
@@ -1650,7 +1734,6 @@
           const avg = clickIntervals.reduce((a, b) => a + b, 0) / clickIntervals.length;
           const variance = clickIntervals.reduce((a, b) => a + Math.pow(b - avg, 2), 0) / clickIntervals.length;
           const stdDev = Math.sqrt(variance);
-          // Suspiciously fast & robotic uniform cadence (< 45ms avg, < 4ms stdDev)
           if (avg < 45 && stdDev < 4) {
             const flags = Number(localStorage.getItem("tae_autoclick_flags_v16") || "0") + 1;
             localStorage.setItem("tae_autoclick_flags_v16", String(flags));
