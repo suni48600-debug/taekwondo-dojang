@@ -32,8 +32,7 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      max-width: 100vw;
-      height: 100dvh;
+      height: 100%;
       overflow: hidden;
       font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background: #24160c;
@@ -46,26 +45,10 @@
       height: 100dvh;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto minmax(160px, 38dvh) minmax(0, 1fr);
+      grid-template-rows: auto minmax(215px, 1fr) auto;
       background: var(--hanji);
       box-shadow: 0 0 32px rgba(0, 0, 0, 0.5);
       overflow: hidden;
-    }
-
-    .top-bar,
-    .dojang-stage,
-    .bottom-dock,
-    .tab-content,
-    .card-grid,
-    .item-card,
-    .belt-banner,
-    .age-box,
-    .rival-box,
-    .snapshot-box,
-    .member-row {
-      min-width: 0;
-      max-width: 100%;
     }
 
     .top-bar {
@@ -84,7 +67,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      min-width: 0;
     }
 
     .stats-group {
@@ -95,8 +77,7 @@
       scrollbar-width: none;
       gap: 4px;
       align-items: center;
-      flex: 1 1 auto;
-      min-width: 0;
+      flex: 1;
     }
     .stats-group::-webkit-scrollbar { display: none; }
 
@@ -107,7 +88,6 @@
       gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
-      min-width: 0;
     }
     .stats-sub::-webkit-scrollbar { display: none; }
 
@@ -119,8 +99,8 @@
       background: rgba(242, 207, 112, 0.14);
       border: 1px solid rgba(242, 207, 112, 0.42);
       border-radius: 999px;
-      padding: 3px 6px;
-      font-size: 10px;
+      padding: 3px 7px;
+      font-size: 10.5px;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -151,7 +131,6 @@
       font-weight: 800;
       border: 1px solid rgba(36, 25, 17, 0.25);
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .trait-badge.common { background: #efe6d5; color: #4c3b2c; }
@@ -186,7 +165,6 @@
 
     .dojang-stage {
       position: relative;
-      min-height: 0;
       overflow: hidden;
       cursor: pointer;
       touch-action: manipulation;
@@ -415,8 +393,9 @@
       border-top: 2.5px solid var(--gold);
       display: flex;
       flex-direction: column;
-      min-height: 0;
-      height: 100%;
+      height: 54dvh;
+      min-height: 290px;
+      max-height: 62dvh;
       padding-bottom: env(safe-area-inset-bottom);
     }
 
@@ -427,7 +406,6 @@
       scrollbar-width: none;
       background: linear-gradient(180deg, #e7d4b2, #d8c096);
       border-bottom: 2px solid #9e7639;
-      flex-shrink: 0;
     }
     .tab-bar::-webkit-scrollbar { display: none; }
 
@@ -465,8 +443,8 @@
       border-radius: 999px;
     }
 
-    .tab-content { padding: 10px; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; flex: 1; }
-    .card-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .tab-content { padding: 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
+    .card-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
 
     .item-card {
       background: linear-gradient(180deg, #fffdf9, #faf2e3);
@@ -480,8 +458,8 @@
     }
 
     .item-card.highlight { border-color: var(--gold); background: linear-gradient(180deg, #fffef6, #fbf0cf); }
-    .item-title { font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
-    .item-desc { font-size: 11px; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+    .item-title { font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .item-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
 
     .btn-action {
       width: 100%;
@@ -515,7 +493,6 @@
 
     .snapshot-input {
       width: 100%;
-      min-width: 0;
       padding: 8px 9px;
       border-radius: 8px;
       border: 1.5px solid #b89866;
@@ -533,7 +510,7 @@
     .notice-table th { background: #efe0c4; color: var(--wood-dark); font-weight: 900; }
     .notice-warning { background: #fdeae7; border: 1.5px solid var(--cinnabar); border-radius: 9px; padding: 8px 10px; font-size: 11px; font-weight: 800; color: #8c2319; margin: 8px 0; }
 
-    .member-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 6px; }
+    .member-list { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 6px; }
     .member-row {
       display: flex;
       align-items: center;
@@ -545,7 +522,6 @@
       padding: 7px 9px;
       font-size: 11.5px;
     }
-    .member-row > div:first-child { min-width: 0; overflow-wrap: anywhere; }
     .member-row.selected { border-color: var(--cinnabar); background: #fff0eb; }
 
     .modal-backdrop {
@@ -586,7 +562,6 @@
     .event-popup.show { display: flex; }
     .event-card { background: #fffdf7; border: 3px solid var(--gold); border-radius: 18px; padding: 18px; text-align: center; max-width: 340px; width: 100%; }
     .board-btn { width: 136px; height: 100px; margin: 10px auto; background: linear-gradient(135deg, #dfb06c, #b57d3b); border: 3.5px solid #6b4319; border-radius: 12px; font-size: 38px; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 5px 0 #6b4319; }
-    .mini-choice-row { display: flex; gap: 6px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
     .hof-stat { background: #f4e5c8; border: 1px solid #d1b37c; border-radius: 9px; padding: 9px 10px; margin-bottom: 7px; font-size: 12px; font-weight: 700; }
     .deck-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
     .deck-slot { background: #fff2eb; border: 2px dashed var(--cinnabar); border-radius: 9px; padding: 7px 8px; font-size: 11px; font-weight: 800; text-align: center; }
@@ -615,141 +590,9 @@
       text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; }
-
-    /* 도장 전용 입장 비밀번호 잠금 화면 */
-    #dojoLockOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background: linear-gradient(180deg, #3c2414 0%, #24160c 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .dojo-lock-card {
-      width: 100%;
-      max-width: 340px;
-      background: var(--hanji);
-      border: 3px solid var(--gold);
-      border-radius: 18px;
-      padding: 26px 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
-      text-align: center;
-      color: var(--ink);
-    }
-    .dojo-lock-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 2px solid #b89866;
-      background: #fffdf8;
-      color: var(--ink);
-      font-size: 15px;
-      font-weight: 800;
-      text-align: center;
-      outline: none;
-      margin-bottom: 10px;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    /* PC · 태블릿 가로 화면 전용 2단 레이아웃 */
-    @media (min-width: 768px) {
-      body {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 12px;
-      }
-
-      .game-shell {
-        max-width: 1120px;
-        height: min(100dvh - 24px, 760px);
-        margin: 0 auto;
-        grid-template-columns: minmax(420px, 1fr) 400px;
-        grid-template-rows: auto 1fr;
-        border-radius: 14px;
-        border: 2px solid var(--gold);
-      }
-
-      .top-bar {
-        grid-column: 1 / -1;
-        padding: 8px 14px;
-      }
-
-      .dojang-stage {
-        min-height: 0;
-        height: 100%;
-        border-right: 2.5px solid var(--gold);
-      }
-
-      .bottom-dock {
-        min-height: 0;
-        height: 100%;
-        border-top: none;
-        padding-bottom: 0;
-      }
-
-      .modal-backdrop {
-        align-items: center;
-      }
-
-      .modal-box {
-        border-radius: 16px;
-        border: 3px solid var(--gold);
-        max-height: 82dvh;
-      }
-    }
   </style>
 </head>
 <body>
-  <!-- 도장 전용 입장 비밀번호 잠금 화면 -->
-  <div id="dojoLockOverlay">
-    <div class="dojo-lock-card">
-      <div style="font-size: 42px; margin-bottom: 8px;">🥋</div>
-      <h2 style="margin: 0 0 6px; font-size: 20px; color: #3d2616;">태권도장 키우기 입장</h2>
-      <p style="margin: 0 0 16px; font-size: 12.5px; color: #6c533c; line-height: 1.4;">
-        초대된 친구 전용 도장입니다.<br />입장 비밀번호를 입력해 주세요.
-      </p>
-      <input id="dojoPwInput" class="dojo-lock-input" type="password" placeholder="비밀번호 입력" autocomplete="off" />
-      <button id="dojoPwBtn" class="btn-action" style="font-size: 14px; min-height: 42px;">입장하기</button>
-      <div id="dojoPwMsg" style="min-height: 18px; margin-top: 10px; font-size: 12px; font-weight: 800; color: #b63426;"></div>
-    </div>
-  </div>
-  <script>
-    (function() {
-      const DOJO_PW = "2412";
-      const STORAGE_KEY = "taekwondo_dojang_unlocked_v1";
-
-      const overlay = document.getElementById("dojoLockOverlay");
-      const input = document.getElementById("dojoPwInput");
-      const btn = document.getElementById("dojoPwBtn");
-      const msg = document.getElementById("dojoPwMsg");
-
-      if (localStorage.getItem(STORAGE_KEY) === "true") {
-        overlay.style.display = "none";
-        return;
-      }
-
-      function checkPw() {
-        if (input.value.trim() === DOJO_PW) {
-          localStorage.setItem(STORAGE_KEY, "true");
-          overlay.style.display = "none";
-        } else {
-          msg.textContent = "비밀번호가 틀렸어! 다시 확인해 봐.";
-          input.value = "";
-          input.focus();
-        }
-      }
-
-      btn.addEventListener("click", checkPw);
-      input.addEventListener("keydown", function(e) {
-        if (e.key === "Enter") checkPw();
-      });
-    })();
-  </script>
-
   <audio id="bgm-audio" loop preload="none"></audio>
 
   <div class="game-shell">
@@ -1167,7 +1010,7 @@
           equippedBadges: Array.isArray(parsed.equippedBadges) ? parsed.equippedBadges.slice(0, 2) : [],
           facilities: { ...base.facilities, ...(parsed.facilities || {}) },
           programs: { ...base.programs, ...(parsed.programs || {}) },
-          rival: parsed.rival && parsed.rival.members ? parsed.rival : base.rival
+          rival: parsed.rival && Array.isArray(parsed.rival.members) && parsed.rival.members.length ? parsed.rival : base.rival
         };
       } catch { return createDefaultState(); }
     }
@@ -1411,14 +1254,91 @@
         });
       } else if (state.activeTab === "demo") {
         const upCost = 600 * state.demoLevel, m = state.demoMission;
-        container.innerHTML = `<div class="belt-banner"><div><strong>🌟 시범단 (${state.demoTeam.length}명 · Lv.${state.demoLevel})</strong><div class="item-desc">${m ? `공연 중: ${m.name} (${m.secLeft}초)` : "1품(단) 이상 선발 가능"}</div></div><button class="btn-action secondary" id="btn-demo-up" ${state.gold < upCost ? "disabled" : ""}>훈련 강화 (${fmt(upCost)}G)</button></div><div class="card-grid">` + DEMO_MISSIONS.map(dm => `<div class="item-card"><div class="item-title"><span>🎪 ${dm.name}</span><span>${dm.sec}초</span></div><button class="btn-action gold" data-send-demo="${dm.id}" ${m || !state.demoTeam.length ? "disabled" : ""}>파견 보내기</button></div>`).join("") + `</div>`;
+        const memberRowsHtml = state.recruitedIndices.map(idx => {
+          const age = state.ages[idx] ?? 12;
+          const bIdx = state.beltIndices[idx] || 0;
+          const belt = getBelt(bIdx);
+          const trait = state.traits[idx] || TRAIT_POOL[3];
+          const inDemo = state.demoTeam.includes(idx);
+          const eligible = bIdx >= 9;
+          return `
+            <div class="member-row ${inDemo ? "selected" : ""}">
+              <div>
+                <strong>${idx === 0 ? "👑 " : ""}${state.names[idx]}</strong> (${formatAgeLabel(age)})
+                <span class="belt-badge" style="background:${belt.bg};color:${belt.fg};">${getBeltLabel(bIdx, age)}</span>
+                <span class="trait-badge ${trait.rarity}">${trait.name}</span>
+              </div>
+              <button class="btn-top" data-toggle-demo="${idx}" ${m || (!inDemo && !eligible) ? "disabled" : ""}>
+                ${inDemo ? "해제" : eligible ? "등록" : "1품↑"}
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        container.innerHTML = `
+          <div class="belt-banner">
+            <div>
+              <strong>🌟 시범단 (${state.demoTeam.length}명 · Lv.${state.demoLevel} · 배율 x${getDemoBonusMult().toFixed(2)})</strong>
+              <div class="item-desc">${m ? `공연 중: ${m.name} (${m.secLeft}초)` : "1품(단) 이상 관원을 시범단에 등록할 수 있어요."}</div>
+            </div>
+            <button class="btn-action secondary" id="btn-demo-up" ${state.gold < upCost ? "disabled" : ""}>훈련 강화 (${fmt(upCost)}G)</button>
+          </div>
+          <div class="member-list" style="margin-bottom:8px;">${memberRowsHtml}</div>
+          <div class="card-grid">` + DEMO_MISSIONS.map(dm => `<div class="item-card"><div class="item-title"><span>🎪 ${dm.name}</span><span>${dm.sec}초</span></div><div class="item-desc">보상 ${fmt(dm.gold)}G · 명성 +${dm.fame} · 기합 +${dm.sp}</div><button class="btn-action gold" data-send-demo="${dm.id}" ${m || !state.demoTeam.length ? "disabled" : ""}>파견 보내기</button></div>`).join("") + `</div>
+        `;
         document.getElementById("btn-demo-up").onclick = () => { if (state.gold < upCost) return; state.gold -= upCost; state.demoLevel++; DojoAudio.playSfx("buy"); saveState(); renderAll(); };
+        container.querySelectorAll("[data-toggle-demo]").forEach(btn => btn.onclick = () => {
+          if (state.demoMission) return;
+          const idx = Number(btn.dataset.toggleDemo);
+          const bIdx = state.beltIndices[idx] || 0;
+          if (state.demoTeam.includes(idx)) {
+            state.demoTeam = state.demoTeam.filter(x => x !== idx);
+            DojoAudio.playSfx("buy");
+            showToast(`🌟 ${state.names[idx]} 시범단 해제`);
+          } else {
+            if (bIdx < 9) { showToast("1품(단) 이상만 등록할 수 있어요."); return; }
+            state.demoTeam.push(idx);
+            DojoAudio.playSfx("win");
+            showToast(`🌟 ${state.names[idx]} 시범단 등록!`);
+          }
+          saveState(); renderAll();
+        });
         container.querySelectorAll("[data-send-demo]").forEach(btn => btn.onclick = () => { const dm = DEMO_MISSIONS.find(x => x.id === btn.dataset.sendDemo); state.demoMission = { ...dm, secLeft: dm.sec }; DojoAudio.playSfx("buy"); saveState(); renderAll(); });
       } else if (state.activeTab === "rival") {
         const now = Date.now(), cdRem = Math.max(0, Math.ceil((state.rivalCooldownEnd - now) / 1000)), myPower = getProgramPower();
+        const rivalMembers = Array.isArray(state.rival?.members) ? state.rival.members : [];
         const chance = Math.round(Math.max(15, Math.min(95, 50 + (myPower - state.rival.power) / 12))), myCode = encodeSnapshot();
-        container.innerHTML = `<div class="rival-box"><div><strong>⚔️ ${state.rival.name}</strong> (전투력 ${state.rival.power} vs ${myPower} · 승률 ${chance}%)</div><div style="display:flex;gap:6px;"><button class="btn-top" id="btn-new-rival">🎲 탐색</button>${cdRem > 0 ? `<button class="btn-action gold" id="btn-skip-rival-cd" ${state.gold < SKIP_CD_GOLD_COST ? "disabled" : ""}>⚡ 해제</button>` : `<button class="btn-action" id="btn-fight-rival">대결!</button>`}</div></div><div class="snapshot-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:12px;">📤 친구 스냅샷 대결</strong><button class="btn-top" id="btn-copy-snap">내 코드 복사</button></div><input class="snapshot-input" id="snap-my-code" readonly value="${myCode}" /><div style="display:flex;gap:6px;"><input class="snapshot-input" id="snap-friend-input" style="min-width:0;" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="친구 코드 붙여넣기" /><button class="btn-action secondary" style="width:auto;white-space:nowrap;" id="btn-vs-snap">VS</button></div></div>`;
+        const rivalListHtml = rivalMembers.length
+          ? rivalMembers.map(m => {
+              const bIdx = Number(m.beltIdx || 0);
+              const age = Number(m.age || 12);
+              const belt = getBelt(bIdx);
+              return `
+                <div class="member-row">
+                  <div><strong>🥋 ${m.name || "관원"}</strong> <span style="color:#6c533c;">(${formatAgeLabel(age)})</span></div>
+                  <span class="belt-badge" style="background:${belt.bg};color:${belt.fg};">${getBeltLabel(bIdx, age)}</span>
+                </div>
+              `;
+            }).join("")
+          : `<div class="item-desc">관원 명단 정보가 없습니다. 탐색을 눌러 새 도장을 불러오세요.</div>`;
+
+        container.innerHTML = `
+          <div class="rival-box">
+            <div><strong>⚔️ ${state.rival.name}</strong> (전투력 ${state.rival.power} vs ${myPower} · 승률 ${chance}% · ${state.rivalWins}승)</div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-top" id="btn-new-rival">🎲 탐색</button>
+              ${cdRem > 0 ? `<button class="btn-action gold" id="btn-skip-rival-cd" ${state.gold < SKIP_CD_GOLD_COST ? "disabled" : ""}>⚡ 해제 (${fmt(SKIP_CD_GOLD_COST)}G)</button>` : `<button class="btn-action" id="btn-fight-rival">대결!</button>`}
+            </div>
+          </div>
+          <div class="item-card" style="margin-bottom:8px;">
+            <div class="item-title"><span>📋 라이벌 관원 명단</span><span>${rivalMembers.length}명</span></div>
+            <div class="member-list">${rivalListHtml}</div>
+          </div>
+          <div class="snapshot-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:12px;">📤 친구 스냅샷 대결</strong><button class="btn-top" id="btn-copy-snap">내 코드 복사</button></div><input class="snapshot-input" id="snap-my-code" readonly value="${myCode}" /><div style="display:flex;gap:6px;"><input class="snapshot-input" id="snap-friend-input" style="min-width:0;" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="친구 코드 붙여넣기" /><button class="btn-action secondary" style="width:auto;white-space:nowrap;" id="btn-vs-snap">VS</button></div></div>
+        `;
         document.getElementById("btn-new-rival").onclick = () => { state.rival = generateRivalDojang(); saveState(); renderTab(); };
+        const skipBtn = document.getElementById("btn-skip-rival-cd");
+        if (skipBtn) skipBtn.onclick = () => { if (state.gold < SKIP_CD_GOLD_COST) return; state.gold -= SKIP_CD_GOLD_COST; state.rivalCooldownEnd = 0; DojoAudio.playSfx("buy"); saveState(); renderAll(); };
         const fBtn = document.getElementById("btn-fight-rival");
         if (fBtn) fBtn.onclick = () => { state.rivalCooldownEnd = Date.now() + 35000; if (Math.random() * 100 < chance) { state.gold += state.rival.reward; state.fame += 20; state.rivalWins++; addSeasonPoints(55); DojoAudio.playSfx("win"); showToast(`🏆 승리! +${fmt(state.rival.reward)}G`); state.rival = generateRivalDojang(); } else { state.gold += 200; DojoAudio.playSfx("lose"); showToast("패배 (+200G)"); } saveState(); renderAll(); };
         document.getElementById("btn-copy-snap").onclick = () => {
