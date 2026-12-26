@@ -1018,7 +1018,27 @@
     }
 
     function saveState() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {} }
-    function fmt(num) { return Math.floor(num).toLocaleString("ko-KR"); }
+
+    function fmt(num) {
+      const n = Number(num) || 0;
+      const abs = Math.abs(n);
+      const sign = n < 0 ? "-" : "";
+      const units = [
+        { v: 1e12, s: "t" },
+        { v: 1e9,  s: "b" },
+        { v: 1e6,  s: "m" },
+        { v: 1e3,  s: "k" }
+      ];
+      for (const u of units) {
+        if (abs >= u.v) {
+          const val = abs / u.v;
+          const fixed = val >= 100 ? val.toFixed(0) : val >= 10 ? val.toFixed(1) : val.toFixed(2);
+          return sign + fixed.replace(/\.?0+$/, "") + u.s;
+        }
+      }
+      return String(Math.floor(n));
+    }
+
     function fmtClock(sec) { const s = Math.max(0, Math.floor(sec)); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1194,7 +1214,7 @@
           <div class="belt-banner">
             <div><strong>${selName} (${formatAgeLabel(selAge)}) · ${getBeltLabel(selBeltIdx, selAge)}</strong> <span class="trait-badge ${selTrait.rarity}">${selTrait.name}</span><div class="item-desc">${!nextBelt ? "최고 4단/4품 달성" : isNextKw ? "국기원 탭에서 응시" : `다음: ${getBeltLabel(nextIdx, selAge)} (기합 ${fmt(nextBelt.spCost)})`}</div></div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn-action secondary sink" style="flex:1;" id="btn-reroll-trait" ${state.sp < REROLL_SP_COST ? "disabled" : ""}>🎲 특기 (${REROLL_SP_COST})</button>
+              <button class="btn-action secondary sink" style="flex:1;" id="btn-reroll-trait" ${state.sp < REROLL_SP_COST ? "disabled" : ""}>🎲 특기 (${fmt(REROLL_SP_COST)})</button>
               <button class="btn-action gold" style="flex:1;" id="btn-promote" ${!state.examOpen || !nextBelt || isNextKw || state.sp < nextBelt.spCost ? "disabled" : ""}>🥋 승급</button>
               ${canCareer && !isMaster ? `<button class="btn-action secondary" style="flex:1;" id="btn-make-master">사범 임명</button>` : ""}
               ${canCareer ? `<button class="btn-action" style="flex:1;background:#5c7cfa;" id="btn-graduate">명예 졸업</button>` : ""}
@@ -1283,10 +1303,10 @@
         const members = Array.isArray(state.rival.members) ? state.rival.members : [];
         container.innerHTML = `
           <div class="rival-box">
-            <div><strong>⚔️ ${state.rival.name}</strong> (전투력 ${state.rival.power} vs ${myPower} · 승률 ${chance}%)</div>
+            <div><strong>⚔️ ${state.rival.name}</strong> (전투력 ${fmt(state.rival.power)} vs ${fmt(myPower)} · 승률 ${chance}%)</div>
             <div style="display:flex;gap:6px;">
               <button class="btn-top" id="btn-new-rival">🎲 탐색</button>
-              ${cdRem > 0 ? `<button class="btn-action gold" id="btn-skip-rival-cd" ${state.gold < SKIP_CD_GOLD_COST ? "disabled" : ""}>⚡ 해제</button>` : `<button class="btn-action" id="btn-fight-rival">대결!</button>`}
+              ${cdRem > 0 ? `<button class="btn-action gold" id="btn-skip-rival-cd" ${state.gold < SKIP_CD_GOLD_COST ? "disabled" : ""}>⚡ 해제 (${fmt(SKIP_CD_GOLD_COST)}G)</button>` : `<button class="btn-action" id="btn-fight-rival">대결!</button>`}
             </div>
           </div>
           <div class="member-list" style="margin-bottom:8px;">` + members.map(m => {
@@ -1327,10 +1347,10 @@
               state.gold += 500;
               addSeasonPoints(40);
               DojoAudio.playSfx("win");
-              showToast(`⚔️ 스냅샷 승리! (${fr.power} vs ${myPower}) +500G`);
+              showToast(`⚔️ 스냅샷 승리! (${fmt(fr.power)} vs ${fmt(myPower)}) +500G`);
             } else {
               DojoAudio.playSfx("lose");
-              showToast(`⚔️ 스냅샷 패배! (${fr.power} vs ${myPower}) 보상 없음`);
+              showToast(`⚔️ 스냅샷 패배! (${fmt(fr.power)} vs ${fmt(myPower)}) 보상 없음`);
             }
             saveState(); renderAll();
           } catch (err) {
