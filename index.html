@@ -46,7 +46,7 @@
       height: 100dvh;
       margin: 0 auto;
       display: grid;
-      grid-template-rows: auto minmax(290px, 1fr) auto;
+      grid-template-rows: auto minmax(260px, 1fr) auto;
       background: var(--hanji);
       box-shadow: 0 0 32px rgba(0, 0, 0, 0.5);
       overflow: hidden;
@@ -55,8 +55,8 @@
     .top-bar {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      padding: calc(5px + env(safe-area-inset-top)) 7px 5px;
+      gap: 4px;
+      padding: calc(6px + env(safe-area-inset-top)) 7px 6px;
       background: linear-gradient(180deg, #3c2414, #26160c);
       color: #fff6e3;
       border-bottom: 2px solid var(--gold);
@@ -160,7 +160,7 @@
       background: linear-gradient(180deg, #f8e7c4, #dfc188);
       color: #2c1a0e;
       padding: 4px 7px;
-      min-height: 26px;
+      min-height: 28px;
       font-size: 10px;
       border: 1.5px solid #9f7422;
       box-shadow: 0 2px 0 #7a5514;
@@ -172,7 +172,7 @@
       overflow: hidden;
       cursor: pointer;
       touch-action: manipulation;
-      min-height: 44dvh;
+      min-height: 36dvh;
       background: linear-gradient(180deg, #efe2c6 0%, #e1cda8 46%, #9a693d 46%, #7d5029 100%);
       display: flex;
       flex-direction: column;
@@ -211,14 +211,14 @@
 
     .dojang-wall {
       position: relative;
-      height: 30%;
-      min-height: 66px;
-      max-height: 96px;
+      height: 36%;
+      min-height: 74px;
+      max-height: 112px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 5px;
-      padding: 4px 7px;
+      padding: 5px 7px;
       border-bottom: 4px solid var(--wood-dark);
       box-shadow: inset 0 -3px 0 var(--gold);
     }
@@ -227,7 +227,7 @@
       background: linear-gradient(180deg, #fffcf4, #f4e7cb);
       border: 2px solid var(--wood-dark);
       border-radius: 7px;
-      padding: 3px 5px;
+      padding: 4px 5px;
       text-align: center;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
       flex: 1 1 0;
@@ -239,13 +239,13 @@
       background: linear-gradient(180deg, #fffdf4, #f8e3a1);
     }
 
-    .motto-box { font-weight: 900; color: var(--ink); letter-spacing: 0.2px; font-size: 8.5px; line-height: 1.2; }
-    .motto-title { font-size: 7.5px; color: var(--cinnabar); letter-spacing: 1.5px; margin-bottom: 1px; }
+    .motto-box { font-weight: 900; color: var(--ink); letter-spacing: 0.2px; font-size: 9px; line-height: 1.25; }
+    .motto-title { font-size: 8px; color: var(--cinnabar); letter-spacing: 1.5px; margin-bottom: 1px; }
 
     .taegeukgi {
       flex: 0 0 auto;
-      width: 54px;
-      height: 36px;
+      width: 58px;
+      height: 38px;
       background: #ffffff;
       border: 1.5px solid #2b1d12;
       position: relative;
@@ -256,8 +256,8 @@
     }
 
     .taegeuk-circle {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: linear-gradient(180deg, #cd2e3a 50%, #0047a0 50%);
       transform: rotate(33deg);
@@ -268,8 +268,8 @@
     .taegeuk-circle::after {
       content: "";
       position: absolute;
-      width: 8.5px;
-      height: 8.5px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       top: 50%;
       transform: translateY(-50%);
@@ -285,8 +285,8 @@
     .trigram.bl { bottom: 4px; left: 4px; transform: rotate(55deg); }
     .trigram.br { bottom: 4px; right: 4px; transform: rotate(-55deg); }
 
-    .wall-sign { font-size: 9px; font-weight: 900; color: var(--wood-dark); line-height: 1.15; }
-    .wall-sign span { display: block; font-size: 8px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wall-sign { font-size: 9.5px; font-weight: 900; color: var(--wood-dark); line-height: 1.2; }
+    .wall-sign span { display: block; font-size: 8.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .title-chip {
       display: inline-block;
@@ -295,7 +295,7 @@
       border-radius: 999px;
       background: #2b1a0e;
       color: var(--gold-bright);
-      font-size: 7.5px;
+      font-size: 8px;
       font-weight: 800;
       max-width: 100%;
       overflow: hidden;
@@ -314,7 +314,7 @@
 
     .floor-mat {
       position: absolute;
-      inset: 5px 8px;
+      inset: 6px 8px;
       border-radius: 10px;
       background: linear-gradient(90deg, rgba(36,75,122,0.85) 50%, rgba(182,52,38,0.85) 50%);
       border: 2.5px solid var(--gold-bright);
@@ -338,15 +338,15 @@
 
     .click-hint {
       position: absolute;
-      bottom: 5px;
+      bottom: 6px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(34, 21, 12, 0.82);
       color: var(--gold-bright);
       border: 1px solid rgba(242, 207, 112, 0.45);
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 700;
-      padding: 2.5px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       pointer-events: none;
       z-index: 5;
@@ -499,9 +499,9 @@
       border-top: 2.5px solid var(--gold);
       display: flex;
       flex-direction: column;
-      height: 41dvh;
-      min-height: 225px;
-      max-height: 43dvh;
+      height: 50dvh;
+      min-height: 280px;
+      max-height: 52dvh;
       padding-bottom: env(safe-area-inset-bottom);
     }
 
@@ -518,12 +518,12 @@
     .tab-btn {
       position: relative;
       flex: 0 0 auto;
-      padding: 7px 9px;
-      min-height: 32px;
+      padding: 9px 10px;
+      min-height: 36px;
       border-radius: 0;
       background: transparent;
       color: #432b18;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
       border-right: 1px solid rgba(90, 58, 28, 0.22);
       white-space: nowrap;
@@ -549,31 +549,31 @@
       border-radius: 999px;
     }
 
-    .tab-content { padding: 6px 8px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
-    .card-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .tab-content { padding: 8px 9px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
+    .card-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
 
     .item-card {
       background: linear-gradient(180deg, #fffdf9, #faf2e3);
       border: 2px solid #cdb38a;
-      border-radius: 10px;
-      padding: 7px 9px;
+      border-radius: 11px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       box-shadow: 0 3px 0 rgba(110, 71, 40, 0.14);
     }
 
     .item-card.highlight { border-color: var(--gold); background: linear-gradient(180deg, #fffef6, #fbf0cf); }
-    .item-title { font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .item-desc { font-size: 10px; color: var(--muted); line-height: 1.3; }
+    .item-title { font-size: 12.5px; font-weight: 900; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .item-desc { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
 
     .btn-action {
       width: 100%;
-      min-height: 32px;
-      padding: 6px 8px;
+      min-height: 36px;
+      padding: 7px 9px;
       background: linear-gradient(180deg, #cb4332, #a32c1e);
       color: #fff8ea;
-      font-size: 10.5px;
+      font-size: 11px;
       box-shadow: 0 3px 0 #6e1c13;
     }
     .btn-action.secondary { background: linear-gradient(180deg, #2d5d96, #1d426e); box-shadow: 0 3px 0 #122945; }
@@ -585,21 +585,21 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 6px;
-      border-radius: 10px;
-      padding: 7px 9px;
-      margin-bottom: 6px;
+      gap: 7px;
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
       box-shadow: 0 2px 0 rgba(61, 38, 22, 0.12);
     }
 
     .belt-banner { background: #fff4d6; border: 2px solid var(--gold); }
-    .age-box { background: #e8eff8; border: 2px solid var(--indigo); font-size: 10.5px; }
+    .age-box { background: #e8eff8; border: 2px solid var(--indigo); font-size: 11px; }
     .rival-box { background: #fdeae7; border: 2px solid var(--cinnabar); }
     .snapshot-box { background: #f3ece0; border: 2px solid #9d825a; }
 
     .snapshot-input {
       width: 100%;
-      padding: 6px 8px;
+      padding: 7px 8px;
       border-radius: 8px;
       border: 1.5px solid #b89866;
       font-family: monospace;
@@ -617,26 +617,26 @@
       background: #fffdf8;
       border: 1px solid #d6be96;
       border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 10px;
+      padding: 6px 8px;
+      font-size: 10.5px;
     }
 
     .gacha-box {
       background: #fffaf0;
       border: 2px solid #c9962b;
-      border-radius: 10px;
-      padding: 7px 8px;
-      margin-bottom: 6px;
+      border-radius: 11px;
+      padding: 8px 9px;
+      margin-bottom: 7px;
     }
 
-    .skin-chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .skin-chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
     .skin-chip {
-      padding: 3.5px 7px;
+      padding: 4px 8px;
       border-radius: 999px;
       border: 1.5px solid #b89866;
       background: #fffdf8;
       color: var(--ink);
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
     }
     .skin-chip.active { background: #2b1a0e; color: var(--gold-bright); border-color: var(--gold); }
@@ -649,7 +649,7 @@
     .notice-table th { background: #efe0c4; color: var(--wood-dark); font-weight: 900; }
     .notice-warning { background: #fdeae7; border: 1.5px solid var(--cinnabar); border-radius: 9px; padding: 7px 9px; font-size: 10.5px; font-weight: 800; color: #8c2319; margin: 7px 0; }
 
-    .member-list { display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 5px; }
+    .member-list { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 6px; }
     .member-row {
       display: flex;
       align-items: center;
@@ -658,8 +658,8 @@
       background: #fffdf8;
       border: 1.5px solid #d9c19a;
       border-radius: 9px;
-      padding: 5.5px 8px;
-      font-size: 10.5px;
+      padding: 6px 8px;
+      font-size: 11px;
     }
     .member-row.selected { border-color: var(--cinnabar); background: #fff0eb; }
 
@@ -751,7 +751,7 @@
 
     .toast {
       position: fixed;
-      top: calc(68px + env(safe-area-inset-top));
+      top: calc(70px + env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
       background: rgba(34, 21, 12, 0.96);
@@ -812,7 +812,7 @@
           <div class="taegeuk-circle"></div>
         </div>
         <div class="wall-panel wall-sign" id="wall-sign-panel">
-          🥋 <span id="dojang-rank-label" style="display:inline;color:#3d2616;font-size:9px;">동네 태권도장</span>
+          🥋 <span id="dojang-rank-label" style="display:inline;color:#3d2616;font-size:9.5px;">동네 태권도장</span>
           <span id="capacity-label">관원 1 / 4명</span>
           <div class="title-chip" id="equipped-title-chip">칭호: 입문 문하생</div>
         </div>
@@ -1563,7 +1563,7 @@
           <div class="age-box"><div><strong>📋 ${state.examOpen ? `심사 중 (${fmtClock(state.examRemainingSec)})` : `심사 대기 (${fmtClock(state.nextExamInSec)})`}</strong> · 연속 <strong>${state.streakDays}일</strong> (+${getStreakExamBonus()}%) · 시즌 <strong>${fmt(state.seasonPoints)}pt</strong></div></div>
           <div class="belt-banner">
             <div><strong>${selName} (${formatAgeLabel(selAge)}) · ${getBeltLabel(selBeltIdx, selAge)}</strong> <span class="trait-badge ${selTrait.rarity}">${selTrait.name}</span><div class="item-desc">${!nextBelt ? "최고 4단/4품 달성" : isNextKw ? "국기원 탭에서 응시" : `다음: ${getBeltLabel(nextIdx, selAge)} (기합 ${fmt(nextBelt.spCost)})`}</div></div>
-            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button class="btn-action secondary sink" style="flex:1;" id="btn-reroll-trait" ${state.sp < REROLL_SP_COST ? "disabled" : ""}>🎲 특기 (${fmt(REROLL_SP_COST)})</button>
               <button class="btn-action gold sink" style="flex:1;" id="btn-gacha-gold" ${state.gold < GACHA_GOLD_COST ? "disabled" : ""}>🎰 뽑기 (${fmt(GACHA_GOLD_COST)}G)</button>
               <button class="btn-action secondary sink" style="flex:1;" id="btn-gacha-sp" ${state.sp < GACHA_SP_COST ? "disabled" : ""}>🎰 뽑기 (${fmt(GACHA_SP_COST)}기합)</button>
@@ -1579,7 +1579,7 @@
               return `<button class="skin-chip ${state.equippedSkinId === sk.id ? "active" : ""}" data-equip-skin="${sk.id}">${sk.name}</button>`;
             }).join("") + `</div>
           </div>
-          <div class="card-grid" style="margin-bottom:6px;">
+          <div class="card-grid" style="margin-bottom:8px;">
             <div class="item-card highlight">
               <div class="item-title"><span>🎲 랜덤 입단</span><span>${state.recruitedIndices.length}/${athletes.length}명</span></div>
               <button class="btn-action" id="btn-recruit" ${!remainingPool.length || capFull || state.gold < recruitCost ? "disabled" : ""}>${!remainingPool.length ? "모집 완료" : capFull ? "수용 한도 부족" : `영입 (${fmt(recruitCost)})`}</button>
@@ -1623,7 +1623,7 @@
         const isDan = selAge >= 15, kwBelts = BELTS.map((b, idx) => ({ ...b, idx })).filter(b => b.kukkiwon);
         const title = getEquippedTitle();
         const bonus = (selTrait.id === "poomsae" ? 10 : 0) + (state.equippedBadges.includes("first_p1") ? 6 : 0) + getStreakExamBonus() + (title.examBonus || 0);
-        container.innerHTML = `<div class="member-list" id="kw-member-list" style="margin-bottom:6px;"></div><div class="card-grid">` + kwBelts.map(b => {
+        container.innerHTML = `<div class="member-list" id="kw-member-list" style="margin-bottom:8px;"></div><div class="card-grid">` + kwBelts.map(b => {
           const passed = selBeltIdx >= b.idx, isNext = selBeltIdx === b.idx - 1, label = isDan ? b.dan : b.poom;
           const rate = Math.min(98, Math.max(35, 50 + state.fame * 0.25 + getProgramPower() * 0.12 + bonus));
           return `<div class="item-card highlight"><div class="item-title"><span>${label} 심사</span><span class="belt-badge" style="background:${b.bg};color:${b.fg};">합격 ${Math.round(rate)}%</span></div><div class="item-desc">기합 ${fmt(b.spCost)} · 심사비 ${fmt(b.goldCost)}</div><button class="btn-action kukkiwon" data-kw-idx="${b.idx}" ${!state.examOpen || passed || !isNext || state.sp < b.spCost || state.gold < b.goldCost ? "disabled" : ""}>${passed ? "합격 완료" : `${selName} ${label} 응시`}</button></div>`;
@@ -1667,8 +1667,8 @@
 
         container.innerHTML = `
           <div class="rival-box"><div><strong>⚔️ ${state.rival.name}</strong> (전투력 ${fmt(state.rival.power)} vs ${fmt(myPower)} · 승률 ${chance}%)</div><div style="display:flex;gap:6px;"><button class="btn-top" id="btn-new-rival">🎲 탐색</button>${cdRem > 0 ? `<button class="btn-action gold" id="btn-skip-rival-cd" ${state.gold < SKIP_CD_GOLD_COST ? "disabled" : ""}>⚡ 해제</button>` : `<button class="btn-action" id="btn-fight-rival">대결!</button>`}</div></div>
-          <div class="snapshot-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:11.5px;">📤 친구 스냅샷 대결</strong><button class="btn-top" id="btn-copy-snap">내 코드 복사</button></div><input class="snapshot-input" id="snap-my-code" readonly value="${myCode}" /><div style="display:flex;gap:6px;"><input class="snapshot-input" id="snap-friend-input" style="min-width:0;" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="친구 코드 붙여넣기" /><button class="btn-action secondary" style="width:auto;white-space:nowrap;" id="btn-vs-snap">VS</button></div></div>
-          <div class="snapshot-box"><strong style="font-size:11.5px;">📜 라이벌 리벤지 로그 (최근 5개)</strong><div class="revenge-list">${logsHtml}</div></div>
+          <div class="snapshot-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:12px;">📤 친구 스냅샷 대결</strong><button class="btn-top" id="btn-copy-snap">내 코드 복사</button></div><input class="snapshot-input" id="snap-my-code" readonly value="${myCode}" /><div style="display:flex;gap:6px;"><input class="snapshot-input" id="snap-friend-input" style="min-width:0;" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="친구 코드 붙여넣기" /><button class="btn-action secondary" style="width:auto;white-space:nowrap;" id="btn-vs-snap">VS</button></div></div>
+          <div class="snapshot-box"><strong style="font-size:12px;">📜 라이벌 리벤지 로그 (최근 5개)</strong><div class="revenge-list">${logsHtml}</div></div>
         `;
         document.getElementById("btn-new-rival").onclick = () => { state.rival = generateRivalDojang(); saveState(); renderTab(); };
         const skipBtn = document.getElementById("btn-skip-rival-cd");
@@ -1747,7 +1747,7 @@
                 <div class="member-row">
                   <div>
                     <strong>${medal} ${r.nickname || "관원"}</strong>${warn}<br />
-                    <span style="color:#6c533c;font-size:10.5px;">${r.rankTitle || "동네 태권도장"} · 최고 ${r.highestBelt || "흰띠"} · 전투력 ${fmt(rPower)}</span>
+                    <span style="color:#6c533c;font-size:11px;">${r.rankTitle || "동네 태권도장"} · 최고 ${r.highestBelt || "흰띠"} · 전투력 ${fmt(rPower)}</span>
                   </div>
                   <div style="display:flex;align-items:center;gap:6px;">
                     <span class="belt-badge" style="background:#fff4d6;color:#3d2616;">${fmt(r.seasonPoints || 0)}pt</span>
@@ -1760,18 +1760,18 @@
 
         container.innerHTML = `
           <div class="snapshot-box" style="display:block;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
-              <strong style="font-size:12px;">🌐 우리 도장 온라인 랭킹 (Firebase)</strong>
-              <div style="display:flex;gap:5px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <strong style="font-size:13px;">🌐 우리 도장 온라인 랭킹 (Firebase)</strong>
+              <div style="display:flex;gap:6px;">
                 <button class="btn-top" id="btn-online-sync">지금 업로드</button>
                 <button class="btn-top" id="btn-online-refresh">새로고침</button>
               </div>
             </div>
-            <div style="display:flex;gap:5px;margin-bottom:5px;">
+            <div style="display:flex;gap:6px;margin-bottom:6px;">
               <input class="snapshot-input" id="online-nick-input" style="min-width:0;" maxlength="16" value="${myNick}" placeholder="내 닉네임 (예: 정이든)" />
-              <button class="btn-action secondary" style="width:auto;white-space:nowrap;padding:6px 10px;" id="btn-online-nick-save">닉네임 저장</button>
+              <button class="btn-action secondary" style="width:auto;white-space:nowrap;padding:8px 12px;" id="btn-online-nick-save">닉네임 저장</button>
             </div>
-            <div style="font-size:10px;color:#6c533c;">🛡️ 매크로/오토마우스 의심 감지 횟수: <strong>${flags}</strong>회 · 내 전투력: <strong>${fmt(myPower)}</strong></div>
+            <div style="font-size:11px;color:#6c533c;">🛡️ 매크로/오토마우스 의심 감지 횟수: <strong>${flags}</strong>회 · 내 전투력: <strong>${fmt(myPower)}</strong></div>
           </div>
           <div class="member-list">${rowsHtml}</div>
         `;
